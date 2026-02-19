@@ -1,0 +1,28 @@
+- route:
+    id: "webpingRoute"
+    from:
+      uri: "undertow:http://0.0.0.0:8080/ping"
+      parameters:
+        httpMethodRestrict: "GET"
+      steps:
+        - setBody:
+            constant: '{"result": "pong"}'
+        - log:
+            loggingLevel: "INFO"
+            message: "${body}"
+        - marshal:
+            json:
+              allowJmsType: false
+              allowUnmarshallType: false
+              autoDiscoverObjectMapper: false
+              autoDiscoverSchemaResolver: true
+              combineUnicodeSurrogates: false
+              contentTypeHeader: true
+              library: Jackson
+              prettyPrint: false
+              useDefaultObjectMapper: true
+              useList: false
+        - setHeader:
+            name: "Content-Type"
+            constant: "application/json"
+        - stop: {}
