@@ -1,10 +1,12 @@
 - route:
     id: "webpingRoute"
     from:
-      uri: "undertow:http://0.0.0.0:8080/ping"
+      uri: "undertow:http://0.0.0.0:8888/ping"
       parameters:
         httpMethodRestrict: "GET"
       steps:
+        - to:
+            uri: "direct:getData"
         - setBody:
             constant: '{"result": "pong"}'
         - log:

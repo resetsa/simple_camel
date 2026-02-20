@@ -1,0 +1,11 @@
+- route:
+    id: "getDataRoute"
+    from:
+      steps:
+        - log: "Request data from database"
+        - to:
+            uri: "sql:SELECT 1"
+        - log: "Data retrieved from database: ${body}"
+      uri: "direct:getData" 
+    shutdownRoute: Default
+    shutdownRunningTask: CompleteCurrentTaskOnly
