@@ -1,5 +1,5 @@
 - route:
-    id: "writeRouteRunInfoRoute"
+    id: "WriteRouteRunInfoRoute"
     from: 
       uri: "direct:writeRouteRunInfo"
       steps:

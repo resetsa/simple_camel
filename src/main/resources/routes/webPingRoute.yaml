@@ -1,5 +1,5 @@
 - route:
-    id: "webpingRoute"
+    id: "webPingRoute"
     from:
       uri: "undertow:http://0.0.0.0:8888/ping"
       parameters:

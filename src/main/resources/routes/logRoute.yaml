@@ -1,0 +1,10 @@
+- route:
+    from:
+      id: logRoute
+      uri: direct:logRoute
+      steps:
+        - log: "Processing log message"
+        - log: "Finished processing log message"
+
+    shutdownRoute: Default
+    shutdownRunningTask: CompleteCurrentTaskOnly
