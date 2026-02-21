@@ -1,0 +1,21 @@
+- route:
+    id: "writeRouteRunInfoRoute"
+    from: 
+      uri: "direct:writeRouteRunInfo"
+      steps:
+        - setHeader:
+            name: start_time
+            simple: "${exchangeProperty.startTime}"
+        - setHeader:
+            name: end_time
+            simple: "${exchangeProperty.endTime}"
+        - setHeader:
+            name: route_name
+            simple: "${routeId}"
+        - to:
+            uri: "sql:INSERT INTO PUBLIC.route_info (start_time, end_time, route_name) VALUES (:#start_time, :#end_time, :#route_name)?dataSource=#dataSource"
+        - log:
+            loggingLevel: "INFO"
+            message: "Route run info written to database: start_time=${exchangeProperty.startTime}, end_time=${exchangeProperty.endTime}, route_id=${routeId}"
+    shutdownRoute: Default
+    shutdownRunningTask: CompleteCurrentTaskOnly

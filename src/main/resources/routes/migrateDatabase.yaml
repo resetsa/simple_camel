@@ -1,0 +1,12 @@
+- route:
+    id: MigrationRoute
+    from:
+      uri: "timer:runOnceTimer?repeatCount=1&delay=1000"
+      steps:
+        - bean:
+            ref: "Migration"
+        - to:
+            uri: "sql:SELECT TABLE_NAME,TABLE_SCHEMA,REMARKS FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='PUBLIC';?dataSource=#dataSource"
+#        - log:
+#            loggingLevel: "INFO"
+#            message: "Checking if route_info table exists: ${body}"
