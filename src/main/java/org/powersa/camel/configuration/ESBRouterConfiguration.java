@@ -2,6 +2,7 @@ package org.powersa.camel.configuration;
 
 import org.apache.camel.Configuration;
 import org.apache.camel.PropertyInject;
+import org.apache.camel.support.jsse.SSLContextParameters;
 import org.apache.camel.BeanInject;
 import org.apache.camel.BindToRegistry;
 
@@ -11,6 +12,7 @@ import javax.sql.DataSource;
 
 import org.powersa.camel.datasource.h2Datasource;
 import org.powersa.camel.bean.ESBMigration;
+import org.powersa.camel.bean.ESBSSLContext;
 
 /**
  * Class to configure the Camel application.
@@ -32,5 +34,14 @@ public class ESBRouterConfiguration {
     public ESBMigration esbMigration(@BeanInject("dataSource") DataSource dataSource,
                                      @PropertyInject("esb.migration.changelog-path") String changeLogPath) {
         return new ESBMigration(dataSource, changeLogPath);
+    }
+
+    @BindToRegistry("sslContextParameters")
+    public SSLContextParameters ESBSSLContext(@PropertyInject("camel.ssl.keystore") String keystorePath,
+                                       @PropertyInject("camel.ssl.keystorePassword") String keystorePassword,
+                                       @PropertyInject("camel.ssl.trustStorePassword") String keyPassword
+                                    ) {
+        logger.info("Creating sslContextParameters");
+        return ESBSSLContext.createServerSSLContext(keystorePath, keystorePassword, keyPassword);
     }
 }

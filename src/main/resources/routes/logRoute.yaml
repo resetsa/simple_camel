@@ -1,6 +1,6 @@
 - route:
+    id: "logRoute"
     from:
-      id: logRoute
       uri: direct:logRoute
       steps:
         - log: "Processing log message"
