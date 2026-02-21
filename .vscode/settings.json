@@ -1,7 +1,0 @@
-{
-    "java.configuration.updateBuildConfiguration": "automatic",
-    "yaml.schemas": {
-    "camelYamlDsl.json": "/src/main/resources/routes/*.yaml"
-    },
-    "java.compile.nullAnalysis.mode": "automatic"
-}
