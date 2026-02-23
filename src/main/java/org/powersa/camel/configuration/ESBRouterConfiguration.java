@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import javax.sql.DataSource;
 
 import org.powersa.camel.datasource.h2Datasource;
+import org.powersa.camel.processor.printOnConsole;
 import org.powersa.camel.bean.ESBMigration;
 import org.powersa.camel.bean.ESBSSLContext;
 
@@ -43,5 +44,10 @@ public class ESBRouterConfiguration {
                                     ) {
         logger.info("Creating sslContextParameters");
         return ESBSSLContext.createServerSSLContext(keystorePath, keystorePassword, keyPassword);
+    }
+
+    @BindToRegistry("printOnConsole")
+    public printOnConsole printOnConsole() {
+        return new printOnConsole();
     }
 }

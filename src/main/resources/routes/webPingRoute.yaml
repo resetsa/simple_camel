@@ -23,6 +23,8 @@
         - setProperty:
             name: endTime
             simple: "${date:now:yyyy-MM-dd HH:mm:ss.SSS}"
+        - process:
+            ref: "#printOnConsole"
         - wireTap:
             uri: "direct:writeRouteRunInfo"
         - stop: {}
