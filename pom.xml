@@ -188,7 +188,7 @@
         <version>4.17.0</version>
         <configuration>
           <logClasspath>true</logClasspath>
-          <mainClass>org.powersa.camel.ESBRouter</mainClass>
+          <mainClass>org.powersa.camel.EsbRouter</mainClass>
         </configuration>
       </plugin>
 
@@ -199,7 +199,7 @@
           <archive>
             <manifest>
               <!-- Укажите здесь ваш главный класс -->
-              <mainClass>org.powersa.camel.ESBRouter</mainClass>
+              <mainClass>org.powersa.camel.EsbRouter</mainClass>
             </manifest>
           </archive>
           <descriptorRefs>
